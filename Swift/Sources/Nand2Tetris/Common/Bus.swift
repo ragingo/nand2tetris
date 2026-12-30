@@ -28,3 +28,5 @@ struct Bus<let Size: Int> {
 }
 
 extension Bus: Equatable {}
+
+typealias Bus16 = Bus<16>

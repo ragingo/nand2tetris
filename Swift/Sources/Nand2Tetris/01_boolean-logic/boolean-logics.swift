@@ -38,7 +38,7 @@ func dmux(input: Bit, sel: Bit) -> (a: Bit, b: Bit) {
     )
 }
 
-func not16(_ input: Bus<16>) -> Bus<16> {
+func not16(_ input: Bus16) -> Bus16 {
     .init([
         not(input.bits[0]),
         not(input.bits[1]),
@@ -59,7 +59,7 @@ func not16(_ input: Bus<16>) -> Bus<16> {
     ])
 }
 
-func and16(a: Bus<16>, b: Bus<16>) -> Bus<16> {
+func and16(a: Bus16, b: Bus16) -> Bus16 {
     .init([
         and(a: a.bits[0], b: b.bits[0]),
         and(a: a.bits[1], b: b.bits[1]),
@@ -80,7 +80,7 @@ func and16(a: Bus<16>, b: Bus<16>) -> Bus<16> {
     ])
 }
 
-func or16(a: Bus<16>, b: Bus<16>) -> Bus<16> {
+func or16(a: Bus16, b: Bus16) -> Bus16 {
     .init([
         or(a: a.bits[0], b: b.bits[0]),
         or(a: a.bits[1], b: b.bits[1]),
@@ -101,7 +101,7 @@ func or16(a: Bus<16>, b: Bus<16>) -> Bus<16> {
     ])
 }
 
-func mux16(a: Bus<16>, b: Bus<16>, sel: Bit) -> Bus<16> {
+func mux16(a: Bus16, b: Bus16, sel: Bit) -> Bus16 {
     .init([
         mux(a: a.bits[0], b: b.bits[0], sel: sel),
         mux(a: a.bits[1], b: b.bits[1], sel: sel),
@@ -122,7 +122,7 @@ func mux16(a: Bus<16>, b: Bus<16>, sel: Bit) -> Bus<16> {
     ])
 }
 
-func or8Way(_ ways: Way<1>...) -> Bit {
+func or8Way(_ ways: Way1...) -> Bit {
     precondition(ways.count == 8)
     return or(
         a: or(
@@ -136,7 +136,7 @@ func or8Way(_ ways: Way<1>...) -> Bit {
     )
 }
 
-func mux4Way16(_ ways: Way<16>..., sel1: Bit, sel0: Bit) -> Bus<16> {
+func mux4Way16(_ ways: Way16..., sel1: Bit, sel0: Bit) -> Bus16 {
     precondition(ways.count == 4)
     return mux16(
         a: mux16(
@@ -153,7 +153,7 @@ func mux4Way16(_ ways: Way<16>..., sel1: Bit, sel0: Bit) -> Bus<16> {
     )
 }
 
-func mux8Way16(_ ways: Way<16>..., sel2: Bit, sel1: Bit, sel0: Bit) -> Bus<16> {
+func mux8Way16(_ ways: Way16..., sel2: Bit, sel1: Bit, sel0: Bit) -> Bus16 {
     precondition(ways.count == 8)
     return mux16(
         a: mux4Way16(ways[0], ways[1], ways[2], ways[3], sel1: sel1, sel0: sel0),

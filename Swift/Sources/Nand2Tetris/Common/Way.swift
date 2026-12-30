@@ -23,3 +23,6 @@ extension Way where Size == 1 {
 }
 
 extension Way: Equatable {}
+
+typealias Way1 = Way<1>
+typealias Way16 = Way<16>
