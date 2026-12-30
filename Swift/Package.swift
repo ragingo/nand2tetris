@@ -1,11 +1,10 @@
-// swift-tools-version: 5.6
-// The swift-tools-version declares the minimum version of Swift required to build this package.
+// swift-tools-version: 6.4
 
 import PackageDescription
 
 let package = Package(
     name: "Nand2Tetris",
-    platforms: [.macOS(.v11)],
+    platforms: [.macOS(.v27)],
     products: [
         .executable(name: "n2t", targets: ["Nand2Tetris"])
     ],
