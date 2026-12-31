@@ -15,7 +15,7 @@ struct Bus<let Size: Int> {
         }
     }
 
-    subscript(at index: Int) -> Bit {
+    subscript(_ index: Int) -> Bit {
         get {
             precondition(index >= 0 && index < Size)
             return self.bits[index]
