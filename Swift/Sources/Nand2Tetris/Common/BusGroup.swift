@@ -2,19 +2,7 @@ struct BusGroup<let Count: Int, let Width: Int> {
     typealias BusGoupType = [Count of Bus<Width>]
     let buses: BusGoupType
 
-    init(_ bits: [Width of Bit]) where Count == 1 {
-        self.buses = .init { _ in
-            Bus<Width>(.init{ bits[$0] })
-        }
-    }
-
-    init(_ bits: [Bit]) where Count == 1 {
-        precondition(bits.count == Width)
-        self.buses = [.init(bits)]
-    }
-
-    init(_ bits: Bit...) where Count == 1 {
-        precondition(bits.count == Width)
+    init(_ bits: [Width of Bit]) {
         self.buses = .init { _ in
             Bus<Width>(.init{ bits[$0] })
         }

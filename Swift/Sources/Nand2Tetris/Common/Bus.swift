@@ -1,16 +1,10 @@
 // 1入力16ビット
 struct Bus<let Size: Int> {
-    var bits: [Size of Bit]
+    typealias BusType = [Size of Bit]
+    var bits: BusType
 
-    init(_ bits: [Size of Bit] = .init(repeating: ._0)) {
+    init(_ bits: BusType = .init(repeating: ._0)) {
         self.bits = bits
-    }
-
-    init(_ bits: [Bit] = .init(repeating: ._0, count: Size)) {
-        precondition(bits.count == Size)
-        self.bits = .init { index in
-            bits[index]
-        }
     }
 
     subscript(_ index: Int) -> Bit {

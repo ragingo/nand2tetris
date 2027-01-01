@@ -15,4 +15,11 @@ extension String {
                 }
             }
     }
+
+    func bits<let Size: Int>() -> [Size of Bit] {
+        let bits = self.bits()
+        return .init { index in
+            bits[index]
+        }
+    }
 }
