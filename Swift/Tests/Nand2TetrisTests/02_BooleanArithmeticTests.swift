@@ -22,6 +22,11 @@ struct Add16Case: Sendable {
     let sum: String
 }
 
+struct Inc16Case: Sendable {
+    let input: String
+    let output: String
+}
+
 struct `02_BooleanArithmeticTests` {
     @Test(arguments: [
         HalfAdderCase(a: ._0, b: ._0, carry: ._0, sum: ._0),
@@ -66,6 +71,20 @@ struct `02_BooleanArithmeticTests` {
                 a: Bus16(testCase.a.bits()),
                 b: Bus16(testCase.b.bits())
             ) == Bus16(testCase.sum.bits())
+        )
+    }
+
+    @Test(arguments: [
+        Inc16Case(input: "0000_0000_0000_0000", output: "0000_0000_0000_0001"),
+        Inc16Case(input: "1111_1111_1111_1111", output: "0000_0000_0000_0000"),
+        Inc16Case(input: "0000_0000_0000_1111", output: "0000_0000_0001_0000"),
+        Inc16Case(input: "0111_1111_1111_1111", output: "1000_0000_0000_0000"),
+        Inc16Case(input: "1010_1010_1010_1010", output: "1010_1010_1010_1011")
+    ])
+    func testInc16(_ testCase: Inc16Case) {
+        #expect(
+            inc16(Bus16(testCase.input.bits()))
+                == Bus16(testCase.output.bits())
         )
     }
 }

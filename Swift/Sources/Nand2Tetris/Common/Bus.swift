@@ -7,6 +7,12 @@ struct Bus<let Size: Int> {
         self.bits = bits
     }
 
+    init<T: BinaryInteger>(from value: T) {
+        self.bits = .init { index in
+            (value & (1 << index)) != 0 ? ._1 : ._0
+        }
+    }
+
     subscript(_ index: Int) -> Bit {
         get {
             precondition(index >= 0 && index < Size)

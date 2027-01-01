@@ -31,3 +31,10 @@ func add16(a: Bus16, b: Bus16) -> Bus16 {
 
     return result
 }
+
+func inc16(_ input: Bus16) -> Bus16 {
+    add16(
+        a: input,
+        b: .init(from: 1)
+    )
+}
