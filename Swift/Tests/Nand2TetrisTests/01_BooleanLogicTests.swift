@@ -63,7 +63,7 @@ struct DMux8WayCase: Sendable {
     let expected: String
 }
 
-struct Nand2Tetris01BooleanLogicsTests {
+struct `01_BooleanLogicsTests` {
     @Test(arguments: [
         BinaryLogicCase(a: ._0, b: ._0, expected: ._1),
         BinaryLogicCase(a: ._0, b: ._1, expected: ._1),
