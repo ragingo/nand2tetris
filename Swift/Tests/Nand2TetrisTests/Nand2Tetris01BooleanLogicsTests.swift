@@ -163,51 +163,51 @@ struct Nand2Tetris01BooleanLogicsTests {
     // Or8Way
     @Test
     func test_or8way() {
-        #expect(or8Way(
-            .init(._0), .init(._0), .init(._0), .init(._0), .init(._0), .init(._0), .init(._0), .init(._0)
-        ) == ._0)
-        #expect(or8Way(
-            .init(._1), .init(._0), .init(._1), .init(._0), .init(._1), .init(._0), .init(._1), .init(._0)
-        ) == ._1)
-        #expect(or8Way(
-            .init(._1), .init(._1), .init(._1), .init(._1), .init(._1), .init(._1), .init(._1), .init(._1)
-        ) == ._1)
+        #expect(or8Way(.init("0000_0000".bits())) == ._0)
+        #expect(or8Way(.init("1010_1010".bits())) == ._1)
+        #expect(or8Way(.init("1111_1111".bits())) == ._1)
     }
 
     // Mux4Way16
     @Test
     func test_mux4Way16() {
-        let a: Way<16> = .init("1111_0000_0000_0000".bits())
-        let b: Way<16> = .init("0000_1111_0000_0000".bits())
-        let c: Way<16> = .init("0000_0000_1111_0000".bits())
-        let d: Way<16> = .init("0000_0000_0000_1111".bits())
+        let inputs: [4 of Bus16] = [
+            .init("1111_0000_0000_0000".bits()),
+            .init("0000_1111_0000_0000".bits()),
+            .init("0000_0000_1111_0000".bits()),
+            .init("0000_0000_0000_1111".bits())
+        ]
+        let buses = BusGroup4x16(inputs)
 
-        #expect(mux4Way16(a, b, c, d, sel1: ._0, sel0: ._0) == .init("1111_0000_0000_0000".bits()))
-        #expect(mux4Way16(a, b, c, d, sel1: ._0, sel0: ._1) == .init("0000_1111_0000_0000".bits()))
-        #expect(mux4Way16(a, b, c, d, sel1: ._1, sel0: ._0) == .init("0000_0000_1111_0000".bits()))
-        #expect(mux4Way16(a, b, c, d, sel1: ._1, sel0: ._1) == .init("0000_0000_0000_1111".bits()))
+        #expect(mux4Way16(buses, sel1: ._0, sel0: ._0) == .init("1111_0000_0000_0000".bits()))
+        #expect(mux4Way16(buses, sel1: ._0, sel0: ._1) == .init("0000_1111_0000_0000".bits()))
+        #expect(mux4Way16(buses, sel1: ._1, sel0: ._0) == .init("0000_0000_1111_0000".bits()))
+        #expect(mux4Way16(buses, sel1: ._1, sel0: ._1) == .init("0000_0000_0000_1111".bits()))
     }
 
     // Mux8Way16
     @Test
     func test_mux8Way16() {
-        let a: Way<16> = .init("1100_0000_0000_0000".bits())
-        let b: Way<16> = .init("0011_0000_0000_0000".bits())
-        let c: Way<16> = .init("0000_1100_0000_0000".bits())
-        let d: Way<16> = .init("0000_0011_0000_0000".bits())
-        let e: Way<16> = .init("0000_0000_1100_0000".bits())
-        let f: Way<16> = .init("0000_0000_0011_0000".bits())
-        let g: Way<16> = .init("0000_0011_0000_1100".bits())
-        let h: Way<16> = .init("0000_0011_0000_0011".bits())
+        let inputs: [8 of Bus16] = [
+            .init("1100_0000_0000_0000".bits()),
+            .init("0011_0000_0000_0000".bits()),
+            .init("0000_1100_0000_0000".bits()),
+            .init("0000_0011_0000_0000".bits()),
+            .init("0000_0000_1100_0000".bits()),
+            .init("0000_0000_0011_0000".bits()),
+            .init("0000_0011_0000_1100".bits()),
+            .init("0000_0011_0000_0011".bits())
+        ]
+        let buses = BusGroup8x16(inputs)
 
-        #expect(mux8Way16(a, b, c, d, e, f, g, h, sel2: ._0, sel1: ._0, sel0: ._0) == .init("1100_0000_0000_0000".bits()))
-        #expect(mux8Way16(a, b, c, d, e, f, g, h, sel2: ._0, sel1: ._0, sel0: ._1) == .init("0011_0000_0000_0000".bits()))
-        #expect(mux8Way16(a, b, c, d, e, f, g, h, sel2: ._0, sel1: ._1, sel0: ._0) == .init("0000_1100_0000_0000".bits()))
-        #expect(mux8Way16(a, b, c, d, e, f, g, h, sel2: ._0, sel1: ._1, sel0: ._1) == .init("0000_0011_0000_0000".bits()))
-        #expect(mux8Way16(a, b, c, d, e, f, g, h, sel2: ._1, sel1: ._0, sel0: ._0) == .init("0000_0000_1100_0000".bits()))
-        #expect(mux8Way16(a, b, c, d, e, f, g, h, sel2: ._1, sel1: ._0, sel0: ._1) == .init("0000_0000_0011_0000".bits()))
-        #expect(mux8Way16(a, b, c, d, e, f, g, h, sel2: ._1, sel1: ._1, sel0: ._0) == .init("0000_0011_0000_1100".bits()))
-        #expect(mux8Way16(a, b, c, d, e, f, g, h, sel2: ._1, sel1: ._1, sel0: ._1) == .init("0000_0011_0000_0011".bits()))
+        #expect(mux8Way16(buses, sel2: ._0, sel1: ._0, sel0: ._0) == .init("1100_0000_0000_0000".bits()))
+        #expect(mux8Way16(buses, sel2: ._0, sel1: ._0, sel0: ._1) == .init("0011_0000_0000_0000".bits()))
+        #expect(mux8Way16(buses, sel2: ._0, sel1: ._1, sel0: ._0) == .init("0000_1100_0000_0000".bits()))
+        #expect(mux8Way16(buses, sel2: ._0, sel1: ._1, sel0: ._1) == .init("0000_0011_0000_0000".bits()))
+        #expect(mux8Way16(buses, sel2: ._1, sel1: ._0, sel0: ._0) == .init("0000_0000_1100_0000".bits()))
+        #expect(mux8Way16(buses, sel2: ._1, sel1: ._0, sel0: ._1) == .init("0000_0000_0011_0000".bits()))
+        #expect(mux8Way16(buses, sel2: ._1, sel1: ._1, sel0: ._0) == .init("0000_0011_0000_1100".bits()))
+        #expect(mux8Way16(buses, sel2: ._1, sel1: ._1, sel0: ._1) == .init("0000_0011_0000_0011".bits()))
     }
 
     // DMux4Way

@@ -54,42 +54,39 @@ func mux16(a: Bus16, b: Bus16, sel: Bit) -> Bus16 {
     Bus16(.init { mux(a: a[$0], b: b[$0], sel: sel) })
 }
 
-func or8Way(_ ways: Way1...) -> Bit {
-    precondition(ways.count == 8)
-    return or(
+func or8Way(_ buses: BusGroup1x8) -> Bit {
+    or(
         a: or(
-            a: or(a: ways[0].bit, b: ways[1].bit),
-            b: or(a: ways[2].bit, b: ways[3].bit)
+            a: or(a: buses[0][0], b: buses[0][1]),
+            b: or(a: buses[0][2], b: buses[0][3])
         ),
         b: or(
-            a: or(a: ways[4].bit, b: ways[5].bit),
-            b: or(a: ways[6].bit, b: ways[7].bit)
+            a: or(a: buses[0][4], b: buses[0][5]),
+            b: or(a: buses[0][6], b: buses[0][7])
         )
     )
 }
 
-func mux4Way16(_ ways: Way16..., sel1: Bit, sel0: Bit) -> Bus16 {
-    precondition(ways.count == 4)
-    return mux16(
+func mux4Way16(_ buses: BusGroup4x16, sel1: Bit, sel0: Bit) -> Bus16 {
+    mux16(
         a: mux16(
-            a: ways[0].bus,
-            b: ways[1].bus,
+            a: buses[0],
+            b: buses[1],
             sel: sel0
         ),
         b: mux16(
-            a: ways[2].bus,
-            b: ways[3].bus,
+            a: buses[2],
+            b: buses[3],
             sel: sel0
         ),
         sel: sel1
     )
 }
 
-func mux8Way16(_ ways: Way16..., sel2: Bit, sel1: Bit, sel0: Bit) -> Bus16 {
-    precondition(ways.count == 8)
-    return mux16(
-        a: mux4Way16(ways[0], ways[1], ways[2], ways[3], sel1: sel1, sel0: sel0),
-        b: mux4Way16(ways[4], ways[5], ways[6], ways[7], sel1: sel1, sel0: sel0),
+func mux8Way16(_ group: BusGroup8x16, sel2: Bit, sel1: Bit, sel0: Bit) -> Bus16 {
+    mux16(
+        a: mux4Way16(.init(group.buses, offset: 0), sel1: sel1, sel0: sel0),
+        b: mux4Way16(.init(group.buses, offset: 4), sel1: sel1, sel0: sel0),
         sel: sel2
     )
 }
