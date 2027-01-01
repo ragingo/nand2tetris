@@ -289,13 +289,16 @@ struct `01_BooleanLogicsTests` {
         DMux8WayCase(input: ._1, sel2: ._1, sel1: ._1, sel0: ._1, expected: "0000_0001")
     ])
     func dmux8Way(_ testCase: DMux8WayCase) {
+        let output = Nand2Tetris.dmux8Way(
+            input: testCase.input,
+            sel2: testCase.sel2,
+            sel1: testCase.sel1,
+            sel0: testCase.sel0
+        )
+
         #expect(
-            Nand2Tetris.dmux8Way(
-                input: testCase.input,
-                sel2: testCase.sel2,
-                sel1: testCase.sel1,
-                sel0: testCase.sel0
-            ) == testCase.expected.bits()
+            output.map { $0 == ._1 ? "1" : "0" }.joined()
+                == testCase.expected.filter { $0 != "_" }
         )
     }
 }

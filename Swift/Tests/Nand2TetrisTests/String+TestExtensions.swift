@@ -1,5 +1,7 @@
+@testable import Nand2Tetris
+
 extension String {
-    func bits() -> [Bit] {
+    private func bitValues() -> [Bit] {
         self
             .filter {
                 $0 != "_"
@@ -17,9 +19,9 @@ extension String {
     }
 
     func bits<let Size: Int>() -> [Size of Bit] {
-        let bits = self.bits()
+        let bits = self.bitValues()
         return .init { index in
-            bits[index]
+            bits[Size - index - 1]
         }
     }
 }
