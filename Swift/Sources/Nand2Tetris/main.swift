@@ -1,1 +1,5 @@
-// swiftlint:disable all
+@main
+struct EntryPoint {
+    static func main() {
+    }
+}
