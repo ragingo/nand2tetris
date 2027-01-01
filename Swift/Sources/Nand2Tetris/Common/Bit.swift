@@ -17,4 +17,4 @@ extension Bit: ExpressibleByBooleanLiteral {
     }
 }
 
-extension Bit: Equatable {}
+extension Bit: Equatable, Sendable {}
