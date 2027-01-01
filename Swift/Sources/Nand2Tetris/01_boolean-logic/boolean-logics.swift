@@ -39,87 +39,19 @@ func dmux(input: Bit, sel: Bit) -> (a: Bit, b: Bit) {
 }
 
 func not16(_ input: Bus16) -> Bus16 {
-    .init([
-        not(input[0]),
-        not(input[1]),
-        not(input[2]),
-        not(input[3]),
-        not(input[4]),
-        not(input[5]),
-        not(input[6]),
-        not(input[7]),
-        not(input[8]),
-        not(input[9]),
-        not(input[10]),
-        not(input[11]),
-        not(input[12]),
-        not(input[13]),
-        not(input[14]),
-        not(input[15])
-    ])
+    Bus16(.init { not(input[$0]) })
 }
 
 func and16(a: Bus16, b: Bus16) -> Bus16 {
-    .init([
-        and(a: a[0], b: b[0]),
-        and(a: a[1], b: b[1]),
-        and(a: a[2], b: b[2]),
-        and(a: a[3], b: b[3]),
-        and(a: a[4], b: b[4]),
-        and(a: a[5], b: b[5]),
-        and(a: a[6], b: b[6]),
-        and(a: a[7], b: b[7]),
-        and(a: a[8], b: b[8]),
-        and(a: a[9], b: b[9]),
-        and(a: a[10], b: b[10]),
-        and(a: a[11], b: b[11]),
-        and(a: a[12], b: b[12]),
-        and(a: a[13], b: b[13]),
-        and(a: a[14], b: b[14]),
-        and(a: a[15], b: b[15]),
-    ])
+    Bus16(.init { and(a: a[$0], b: b[$0]) })
 }
 
 func or16(a: Bus16, b: Bus16) -> Bus16 {
-    .init([
-        or(a: a[0], b: b[0]),
-        or(a: a[1], b: b[1]),
-        or(a: a[2], b: b[2]),
-        or(a: a[3], b: b[3]),
-        or(a: a[4], b: b[4]),
-        or(a: a[5], b: b[5]),
-        or(a: a[6], b: b[6]),
-        or(a: a[7], b: b[7]),
-        or(a: a[8], b: b[8]),
-        or(a: a[9], b: b[9]),
-        or(a: a[10], b: b[10]),
-        or(a: a[11], b: b[11]),
-        or(a: a[12], b: b[12]),
-        or(a: a[13], b: b[13]),
-        or(a: a[14], b: b[14]),
-        or(a: a[15], b: b[15]),
-    ])
+    Bus16(.init { or(a: a[$0], b: b[$0]) })
 }
 
 func mux16(a: Bus16, b: Bus16, sel: Bit) -> Bus16 {
-    .init([
-        mux(a: a[0], b: b[0], sel: sel),
-        mux(a: a[1], b: b[1], sel: sel),
-        mux(a: a[2], b: b[2], sel: sel),
-        mux(a: a[3], b: b[3], sel: sel),
-        mux(a: a[4], b: b[4], sel: sel),
-        mux(a: a[5], b: b[5], sel: sel),
-        mux(a: a[6], b: b[6], sel: sel),
-        mux(a: a[7], b: b[7], sel: sel),
-        mux(a: a[8], b: b[8], sel: sel),
-        mux(a: a[9], b: b[9], sel: sel),
-        mux(a: a[10], b: b[10], sel: sel),
-        mux(a: a[11], b: b[11], sel: sel),
-        mux(a: a[12], b: b[12], sel: sel),
-        mux(a: a[13], b: b[13], sel: sel),
-        mux(a: a[14], b: b[14], sel: sel),
-        mux(a: a[15], b: b[15], sel: sel),
-    ])
+    Bus16(.init { mux(a: a[$0], b: b[$0], sel: sel) })
 }
 
 func or8Way(_ ways: Way1...) -> Bit {

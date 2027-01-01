@@ -2,13 +2,11 @@
 struct Bus<let Size: Int> {
     var bits: [Size of Bit]
 
-    init(_ bits: [Size of Bit]) {
-        self.bits = .init { index in
-            bits[index]
-        }
+    init(_ bits: [Size of Bit] = .init(repeating: ._0)) {
+        self.bits = bits
     }
 
-    init(_ bits: [Bit]) {
+    init(_ bits: [Bit] = .init(repeating: ._0, count: Size)) {
         precondition(bits.count == Size)
         self.bits = .init { index in
             bits[index]
