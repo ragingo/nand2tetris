@@ -1,4 +1,4 @@
-// 1入力16ビット
+// 1入力Nビット
 struct Bus<let Size: Int> {
     typealias BusType = [Size of Bit]
     var bits: BusType
