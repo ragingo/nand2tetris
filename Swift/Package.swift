@@ -13,9 +13,14 @@ let package = Package(
     targets: [
         .executableTarget(
             name: "Nand2Tetris",
-            dependencies: []),
+            dependencies: [],
+            swiftSettings: [
+                .enableExperimentalFeature("LiteralExpressions")
+            ]
+        ),
         .testTarget(
             name: "Nand2TetrisTests",
-            dependencies: ["Nand2Tetris"])
+            dependencies: ["Nand2Tetris"]
+        )
     ]
 )
