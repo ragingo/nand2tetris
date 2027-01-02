@@ -20,11 +20,7 @@ func add16(a: Bus16, b: Bus16) -> Bus16 {
     var carry: Bit = ._0
 
     for index in 0..<16 {
-        let (nextCarry, sum) = fullAdder(
-            a: a[index],
-            b: b[index],
-            c: carry
-        )
+        let (nextCarry, sum) = fullAdder(a: a[index], b: b[index], c: carry)
         result[index] = sum
         carry = nextCarry
     }
@@ -33,10 +29,7 @@ func add16(a: Bus16, b: Bus16) -> Bus16 {
 }
 
 func inc16(_ input: Bus16) -> Bus16 {
-    add16(
-        a: input,
-        b: .init(from: 1)
-    )
+    add16(a: input, b: .init(from: 1))
 }
 
 func alu(a: Bus16, b: Bus16, zx: Bit, nx: Bit, zy: Bit, ny: Bit, f: Bit, no: Bit) -> (bus:Bus16, zr: Bit, ng: Bit) {

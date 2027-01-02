@@ -19,9 +19,9 @@ extension String {
     }
 
     func bits<let Size: Int>() -> [Size of Bit] {
-        let bits = self.bitValues()
+        let bits = bitValues()
         return .init { index in
-            bits[Size - index - 1]
+            bits[bits.endIndex - 1 - index]
         }
     }
 }

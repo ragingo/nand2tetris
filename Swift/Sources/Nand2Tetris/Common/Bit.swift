@@ -1,10 +1,8 @@
 struct Bit {
     var value: Bool
-}
 
-extension Bit {
-    init(_ bit: Bool) {
-        self.value = bit
+    init(_ value: Bool) {
+        self.value = value
     }
 
     static var _0: Bit { .init(false) }

@@ -52,29 +52,29 @@ func mux16(a: Bus16, b: Bus16, sel: Bit) -> Bus16 {
     Bus16(.init { mux(a: a[$0], b: b[$0], sel: sel) })
 }
 
-func or8Way(_ buses: BusGroup1x8) -> Bit {
+func or8Way(_ group: BusGroup1x8) -> Bit {
     or(
         a: or(
-            a: or(a: buses[0][0], b: buses[0][1]),
-            b: or(a: buses[0][2], b: buses[0][3])
+            a: or(a: group.bus[0], b: group.bus[1]),
+            b: or(a: group.bus[2], b: group.bus[3])
         ),
         b: or(
-            a: or(a: buses[0][4], b: buses[0][5]),
-            b: or(a: buses[0][6], b: buses[0][7])
+            a: or(a: group.bus[4], b: group.bus[5]),
+            b: or(a: group.bus[6], b: group.bus[7])
         )
     )
 }
 
-func mux4Way16(_ buses: BusGroup4x16, sel1: Bit, sel0: Bit) -> Bus16 {
+func mux4Way16(_ group: BusGroup4x16, sel1: Bit, sel0: Bit) -> Bus16 {
     mux16(
         a: mux16(
-            a: buses[0],
-            b: buses[1],
+            a: group[0],
+            b: group[1],
             sel: sel0
         ),
         b: mux16(
-            a: buses[2],
-            b: buses[3],
+            a: group[2],
+            b: group[3],
             sel: sel0
         ),
         sel: sel1

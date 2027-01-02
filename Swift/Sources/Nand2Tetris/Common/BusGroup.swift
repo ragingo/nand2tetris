@@ -18,10 +18,10 @@ struct BusGroup<let Count: Int, let Width: Int> {
         }
     }
 
-    subscript(_ index: Int) -> Bus<Width> {
+    subscript(index: BusGoupType.Index) -> Bus<Width> {
         get {
             precondition(index >= 0 && index < Count)
-            return self.buses[index]
+            return buses[index]
         }
     }
 }
@@ -31,3 +31,9 @@ extension BusGroup: Equatable {}
 typealias BusGroup1x8 = BusGroup<1, 8>
 typealias BusGroup4x16 = BusGroup<4, 16>
 typealias BusGroup8x16 = BusGroup<8, 16>
+
+extension BusGroup where Count == 1 {
+    var bus: Bus<Width> {
+        buses[0]
+    }
+}

@@ -17,23 +17,23 @@ struct Bus<let Size: Int> {
         }
     }
 
-    subscript(_ index: Int) -> Bit {
+    subscript(index: BusType.Index) -> Bit {
         get {
             precondition(index >= 0 && index < Size)
-            return self.bits[index]
+            return bits[index]
         }
         set {
             precondition(index >= 0 && index < Size)
-            self.bits[index] = newValue
+            bits[index] = newValue
         }
     }
 
     var lsb: Bit {
-        self.bits[0]
+        bits[0]
     }
 
     var msb: Bit {
-        self.bits[Size - 1]
+        bits[bits.endIndex - 1]
     }
 
     // Swift 6.6-dev (LLVM 48f014d944eab26, Swift e1de4d705f1c0d5) ではコンパイルエラー
@@ -62,20 +62,10 @@ typealias Bus16 = Bus<16>
 
 extension Bus where Size == 16 {
     var upperBits: Bus8 {
-        Bus8(.init { self.bits[$0 + 8] })
+        Bus8(.init { bits[$0 + 8] })
     }
 
     var lowerBits: Bus8 {
-        Bus8(.init { self.bits[$0] })
+        Bus8(.init { bits[$0] })
     }
-
-    // var value: UInt16 {
-    //     var result: UInt16 = 0
-    //     for index in 0..<Size {
-    //         if self.bits[index] == ._1 {
-    //             result |= (1 << index)
-    //         }
-    //     }
-    //     return result
-    // }
 }
